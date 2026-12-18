@@ -13,14 +13,14 @@ import { SobrePage } from "../features/ajustes/SobrePage";
 import { BreathePage } from "../features/breathe/BreathePage";
 import { AcompanamePage } from "../features/calma/AcompanamePage";
 import { CalmaPage } from "../features/calma/CalmaPage";
-import { CrecerPage } from "../features/crecer/CrecerPage";
+import { CrecerPage, FlexPage, ImportaPage, SeguraPage } from "../features/crecer/CrecerPage";
 import { GoalsPage, HabitsPage, JarPage, RulesPage, ValuesPage, WorriesPage } from "../features/crecer/pages";
 import { FlowPage } from "../features/flows/FlowPage";
 import { DiarioPage } from "../features/diario/DiarioPage";
 import { EntryPage } from "../features/diario/EntryPage";
 import { FreeWritePage } from "../features/diario/FreeWritePage";
 import { NewEntryPage } from "../features/diario/NewEntryPage";
-import { HerramientasPage } from "../features/herramientas/HerramientasPage";
+import { HerramientasPage, PensarPage, TratarmePage } from "../features/herramientas/HerramientasPage";
 import { CheckInPage } from "../features/hoy/CheckInPage";
 import { HoyPage } from "../features/hoy/HoyPage";
 import { ProgresoPage } from "../features/progreso/ProgresoPage";
@@ -100,7 +100,12 @@ export function AppRoutes() {
             <Route path="/diario/escribir" element={<FreeWritePage />} />
             <Route path="/diario/:id" element={<EntryPage />} />
             <Route path="/herramientas" element={<HerramientasPage />} />
+            <Route path="/herramientas/pensar" element={<PensarPage />} />
+            <Route path="/herramientas/tratarme" element={<TratarmePage />} />
             <Route path="/crecer" element={<CrecerPage />} />
+            <Route path="/crecer/importa" element={<ImportaPage />} />
+            <Route path="/crecer/flexibilidad" element={<FlexPage />} />
+            <Route path="/crecer/segura" element={<SeguraPage />} />
             <Route path="/crecer/habitos" element={<HabitsPage />} />
             <Route path="/crecer/objetivos" element={<GoalsPage />} />
             <Route path="/crecer/valores" element={<ValuesPage />} />

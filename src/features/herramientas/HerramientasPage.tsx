@@ -1,57 +1,50 @@
-import { Link } from "react-router-dom";
-import { Card, Screen, chrome } from "../../ui/chrome";
+import { Link, useNavigate } from "react-router-dom";
+import { BackButton, Screen, chrome } from "../../ui/chrome";
 import styles from "../diario/Diario.module.css";
 
-const groups = [
-  {
-    title: "Calmarme",
-    items: [
-      ["/calma/acompaname", "Acompáñame", "Dos minutos, sin decidir nada."],
-      ["/respirar", "Respiración", "Lenta, en caja o un suspiro."],
-      ["/flujo/grounding", "Grounding", "Cinco sentidos, aquí."],
-      ["/calma", "Necesito calma", "Si no sabes por dónde empezar."],
-    ],
-  },
-  {
-    title: "Pensar con claridad",
-    items: [
-      ["/flujo/pensamiento", "Registro de pensamiento", "Situación, pensamiento y otra mirada."],
-      ["/flujo/hechos", "Hechos o interpretaciones", "Separar lo que pasó de lo que imaginas."],
-      ["/flujo/creencia", "Trabajar una creencia", "Bajar hasta lo que hay debajo."],
-    ],
-  },
-  {
-    title: "Tratarme mejor",
-    items: [
-      ["/flujo/compasion", "Pausa de autocompasión", "La voz con la que tratarías a alguien querido."],
-      ["/flujo/preocupacion", "Aparcar una preocupación", "La dejas para un rato concreto."],
-      ["/preocupaciones", "Preocupaciones aparcadas", "Lo que dejaste para más tarde."],
-    ],
-  },
-  {
-    title: "Conocerme",
-    items: [
-      ["/progreso", "Lo que se repite", "Observaciones, cuando hay suficientes registros."],
-    ],
-  },
-] as const;
+function Door({ to, title, detail }: { to: string; title: string; detail: string }) {
+  return (
+    <Link to={to} className={styles.choice}>
+      <strong>{title}</strong>
+      <span>{detail}</span>
+    </Link>
+  );
+}
 
 export function HerramientasPage() {
   return (
     <Screen>
       <h1 className={chrome.title}>Herramientas</h1>
-      <p className={chrome.lead}>Para calmarte, pensar con más claridad o tratarte mejor.</p>
-      {groups.map((group) => (
-        <Card key={group.title}>
-          <p className={chrome.kicker}>{group.title}</p>
-          {group.items.map(([href, title, detail]) => (
-            <Link key={href} to={href} className={styles.choice}>
-              <strong>{title}</strong>
-              <span>{detail}</span>
-            </Link>
-          ))}
-        </Card>
-      ))}
+      <p className={chrome.lead}>Tres puertas. Entras en una y ya está.</p>
+      <Door to="/calma" title="Calmarme" detail="Si el cuerpo va rápido." />
+      <Door to="/herramientas/pensar" title="Pensar con claridad" detail="Si la cabeza se adelanta." />
+      <Door to="/herramientas/tratarme" title="Tratarme mejor" detail="Si te estás tratando mal." />
+    </Screen>
+  );
+}
+
+export function PensarPage() {
+  const navigate = useNavigate();
+  return (
+    <Screen>
+      <BackButton onClick={() => navigate("/herramientas")} />
+      <h1 className={chrome.title}>Pensar con claridad</h1>
+      <Door to="/flujo/pensamiento" title="Registro de pensamiento" detail="Situación, pensamiento y otra mirada." />
+      <Door to="/flujo/hechos" title="Hechos o interpretaciones" detail="Separar lo que pasó de lo que imaginas." />
+      <Door to="/flujo/creencia" title="Trabajar una creencia" detail="Bajar hasta lo que hay debajo." />
+    </Screen>
+  );
+}
+
+export function TratarmePage() {
+  const navigate = useNavigate();
+  return (
+    <Screen>
+      <BackButton onClick={() => navigate("/herramientas")} />
+      <h1 className={chrome.title}>Tratarme mejor</h1>
+      <Door to="/flujo/compasion" title="Pausa de autocompasión" detail="La voz con la que tratarías a alguien querido." />
+      <Door to="/flujo/preocupacion" title="Aparcar una preocupación" detail="La dejas para un rato concreto." />
+      <Door to="/preocupaciones" title="Preocupaciones aparcadas" detail="Lo que dejaste para más tarde." />
     </Screen>
   );
 }
