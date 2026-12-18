@@ -1,0 +1,30 @@
+.frame {
+  width: min(480px, 100%);
+  min-height: 100dvh;
+  margin: 0 auto;
+  background: var(--bg);
+}
+
+@media (min-width: 521px) {
+  .frame {
+    min-height: 100dvh;
+    box-shadow: 0 0 0 1px var(--border);
+  }
+}
+
+.withTabs,
+.full {
+  min-height: 100dvh;
+}
+
+.withTabs {
+  padding-bottom: calc(78px + env(safe-area-inset-bottom));
+}
+
+.loading {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  color: var(--text-muted);
+  padding: 24px;
+}

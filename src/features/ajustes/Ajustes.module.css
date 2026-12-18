@@ -1,0 +1,91 @@
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 64px;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: var(--card);
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.copy span,
+.quiet {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.call {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 72px;
+  justify-content: center;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: var(--card);
+}
+
+.call strong {
+  font-size: 20px;
+}
+
+.call span,
+.quiet {
+  color: var(--text-muted);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 56px;
+}
+
+.remove {
+  min-height: 44px;
+  color: var(--sage-deep);
+}
+
+.phrases {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.phrase {
+  width: 100%;
+  min-height: 88px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--field);
+  resize: vertical;
+  font-size: 17px;
+  line-height: 1.4;
+}
+
+.note {
+  color: var(--text-muted);
+  font-size: 14px;
+}

@@ -1,0 +1,58 @@
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.off,
+.on {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--card);
+}
+
+.on {
+  background: var(--sage-soft);
+  border-color: var(--sage-deep);
+  color: var(--sage-deep);
+}
+
+.circle {
+  width: 180px;
+  height: 180px;
+  margin: 12px auto;
+  border-radius: 50%;
+  background: var(--sage-soft);
+  border: 1.5px solid var(--sage);
+  animation: slow var(--cycle, 10s) ease-in-out infinite;
+}
+
+.circle[data-rhythm="lenta"] { --cycle: 10s; animation-name: slow; }
+.circle[data-rhythm="caja"] { --cycle: 16s; animation-name: box; }
+.circle[data-rhythm="suspiro"] { --cycle: 8s; animation-name: sigh; }
+
+.time {
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-size: 28px;
+}
+
+@keyframes slow {
+  0%, 100% { transform: scale(0.82); }
+  40% { transform: scale(1); }
+}
+
+@keyframes box {
+  0%, 100% { transform: scale(0.82); }
+  25%, 50% { transform: scale(1); }
+  75% { transform: scale(0.82); }
+}
+
+@keyframes sigh {
+  0% { transform: scale(0.8); }
+  20% { transform: scale(0.92); }
+  35% { transform: scale(1); }
+  100% { transform: scale(0.8); }
+}

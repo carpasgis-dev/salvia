@@ -1,0 +1,42 @@
+.weekdays,
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.weekdays span {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.day,
+.dayOn {
+  min-height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.dayOn {
+  background: var(--sage-soft);
+  color: var(--sage-deep);
+  font-weight: 600;
+}
+
+.chart {
+  width: 100%;
+  height: 160px;
+  color: var(--sage-deep);
+}
+
+.month {
+  margin-bottom: 12px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 520;
+  text-transform: capitalize;
+}

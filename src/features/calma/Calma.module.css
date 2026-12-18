@@ -1,0 +1,60 @@
+.later {
+  color: var(--text-muted);
+}
+
+.phrase {
+  font-family: var(--font-display);
+  font-weight: 520;
+  font-size: 32px;
+  letter-spacing: -0.03em;
+  line-height: 1.22;
+  text-wrap: balance;
+}
+
+.ritual {
+  min-height: calc(100dvh - 120px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.middle {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+.circle {
+  width: 168px;
+  height: 168px;
+  border-radius: 50%;
+  background: var(--sage-soft);
+  border: 1.5px solid var(--sage);
+  align-self: center;
+  animation: breath 10s ease-in-out infinite;
+}
+
+.time {
+  align-self: center;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes breath {
+  0%,
+  100% {
+    transform: scale(0.84);
+  }
+  45% {
+    transform: scale(1);
+  }
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: calc(8px + env(safe-area-inset-bottom));
+}

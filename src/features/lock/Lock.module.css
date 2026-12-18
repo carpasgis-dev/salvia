@@ -1,0 +1,31 @@
+.secret {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 14px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--field);
+  font-size: 17px;
+}
+
+.recovery {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 20px;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--card);
+}
+
+.check {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  min-height: 44px;
+  text-align: left;
+}
+
+.page {
+  min-height: 100dvh;
+}

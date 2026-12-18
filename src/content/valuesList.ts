@@ -1,0 +1,17 @@
+export const valueNames = [
+  "Cuidado",
+  "Honestidad",
+  "Calma",
+  "Aprendizaje",
+  "Vínculo",
+  "Autonomía",
+  "Juego",
+  "Salud",
+  "Justicia",
+  "Presencia",
+  "Valentía",
+  "Humor",
+  "Contribución",
+  "Belleza",
+  "Creatividad",
+];
