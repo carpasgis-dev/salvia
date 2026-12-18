@@ -1,5 +1,12 @@
 import { z } from "zod";
+import { decodePhoto, portableEntry, type ExportPhoto } from "./photos";
 import type { Contact, Entry, PlainRecord, Vault } from "./types";
+
+const photoSchema = z.object({
+  id: z.string().min(1).max(80),
+  mime: z.literal("image/jpeg"),
+  data: z.string().min(1).max(1_500_000),
+});
 
 const emotionSchema = z.object({
   id: z.string().min(1).max(80),
@@ -36,6 +43,7 @@ const knownEntry = z.discriminatedUnion("type", [
     payload: z.object({
       text: z.string().max(100_000),
       tags: z.array(z.string().max(40)).max(12).optional(),
+      photos: z.array(photoSchema).max(6).optional(),
     }),
   }),
   z.object({
@@ -132,12 +140,35 @@ export type SalviaExport = {
 const invalidMessage =
   "Este archivo no parece una copia legible de Salvia. No he cambiado nada.";
 
+function withJournalPhotos(entry: z.infer<typeof entrySchema>): Entry {
+  if (entry.type !== "freewrite" || !entry.payload.photos) return entry as Entry;
+  return {
+    ...entry,
+    payload: {
+      text: entry.payload.text,
+      tags: entry.payload.tags,
+      photos: entry.payload.photos.map((photo: ExportPhoto) => decodePhoto(photo)),
+    },
+  };
+}
+
 export function parseExport(
   data: unknown,
 ): { ok: true; file: SalviaExport } | { ok: false; message: string } {
   const parsed = exportSchema.safeParse(data);
   if (!parsed.success) return { ok: false, message: invalidMessage };
-  return { ok: true, file: parsed.data as SalviaExport };
+  try {
+    return {
+      ok: true,
+      file: { ...parsed.data, entries: parsed.data.entries.map(withJournalPhotos) } as SalviaExport,
+    };
+  } catch {
+    return { ok: false, message: invalidMessage };
+  }
+}
+
+export async function documentForDownload(file: SalviaExport) {
+  return { ...file, entries: await Promise.all(file.entries.map(portableEntry)) };
 }
 
 export function mergeById<T extends { id: string; updatedAt?: number; createdAt?: number }>(

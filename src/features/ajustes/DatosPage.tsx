@@ -1,7 +1,7 @@
 import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { formatDay } from "../../data/dates";
-import { exportSummary, parseExport, type SalviaExport } from "../../data/export";
+import { documentForDownload, exportSummary, parseExport, type SalviaExport } from "../../data/export";
 import { applyImport, buildExportFile, downloadJson, eraseJournal } from "../../data/repository";
 import { Button, ButtonLink } from "../../ui/Button";
 import { BackButton, Screen, chrome } from "../../ui/chrome";
@@ -18,7 +18,7 @@ export function DatosPage() {
 
   async function exportFile() {
     const file = await buildExportFile();
-    downloadJson(`salvia-${formatDay(new Date())}.json`, file);
+    downloadJson(`salvia-${formatDay(new Date())}.json`, await documentForDownload(file));
     setMessage("Copia descargada. Quien abra el archivo podrá leerlo.");
   }
 

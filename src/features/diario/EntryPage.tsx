@@ -10,6 +10,7 @@ import { removeEntry, saveEntry } from "../../data/repository";
 import { Button, ButtonLink } from "../../ui/Button";
 import { BackButton, NumberScale, Screen, chrome } from "../../ui/chrome";
 import styles from "./Diario.module.css";
+import { PhotoFrames } from "./Photos";
 
 export function EntryPage() {
   const navigate = useNavigate();
@@ -70,7 +71,8 @@ export function EntryPage() {
       {entry.type === "freewrite" ? (
         <>
           <h1 className={chrome.title}>Escritura</h1>
-          <p className={styles.prose}>{entry.payload.text}</p>
+          {entry.payload.text ? <p className={styles.prose}>{entry.payload.text}</p> : null}
+          <PhotoFrames photos={entry.payload.photos} layout="stack" />
           <ButtonLink to={`/diario/escribir?id=${entry.id}`} variant="secondary" full>
             Editar
           </ButtonLink>

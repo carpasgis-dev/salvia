@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { dayLabel, formatDay } from "../../data/dates";
 import { useEntries } from "../../data/hooks";
+import { portableEntry } from "../../data/photos";
 import { downloadJson } from "../../data/repository";
 import { entrySnippet, entryTypeLabel } from "../../data/present";
 import { Button } from "../../ui/Button";
@@ -12,12 +13,12 @@ export function CompartirPage() {
   const entries = useEntries() ?? [];
   const [picked, setPicked] = useState<string[]>([]);
 
-  function download() {
+  async function download() {
     const chosen = entries.filter((entry) => picked.includes(entry.id));
     downloadJson(`salvia-para-ensenar-${formatDay(new Date())}.json`, {
       app: "salvia",
       note: "Copia legible de entradas elegidas. Quien abra el archivo podrá leerlas.",
-      entries: chosen,
+      entries: await Promise.all(chosen.map(portableEntry)),
     });
   }
 
@@ -36,7 +37,7 @@ export function CompartirPage() {
           <span>{dayLabel(entry.date)} · {entryTypeLabel[entry.type]} · {entrySnippet(entry)}</span>
         </label>
       ))}
-      <Button full disabled={picked.length === 0} onClick={download}>Descargar las elegidas</Button>
+      <Button full disabled={picked.length === 0} onClick={() => void download()}>Descargar las elegidas</Button>
     </Screen>
   );
 }

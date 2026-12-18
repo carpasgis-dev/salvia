@@ -77,7 +77,11 @@ export function entrySnippet(entry: Entry) {
   }
   if (entry.type === "freewrite") {
     const line = entry.payload.text.trim().split("\n").find(Boolean) ?? "";
-    return line.length > 140 ? `${line.slice(0, 137)}…` : line;
+    if (line) return line.length > 140 ? `${line.slice(0, 137)}…` : line;
+    const count = entry.payload.photos?.length ?? 0;
+    if (count === 1) return "Una foto.";
+    if (count > 1) return `${count} fotos.`;
+    return "";
   }
   if (entry.type === "accompany") {
     if (entry.payload.after === null) return "Un momento para parar.";

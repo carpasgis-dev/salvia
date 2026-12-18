@@ -38,9 +38,15 @@ export type CheckinPayload = {
   tags?: string[];
 };
 
+export type JournalPhoto = {
+  id: string;
+  blob: Blob;
+};
+
 export type FreewritePayload = {
   text: string;
   tags?: string[];
+  photos?: JournalPhoto[];
 };
 
 export type AccompanyPayload = {

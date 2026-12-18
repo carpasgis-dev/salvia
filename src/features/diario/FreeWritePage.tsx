@@ -1,11 +1,14 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { writingPrompts } from "../../content/questions";
 import { useEntry } from "../../data/hooks";
+import { MAX_PHOTOS, photoFromFile } from "../../data/photos";
 import { createEntry, saveEntry } from "../../data/repository";
+import type { JournalPhoto } from "../../data/types";
 import { Button } from "../../ui/Button";
 import { BackButton, Screen, chrome } from "../../ui/chrome";
 import styles from "./Diario.module.css";
+import { PhotoFrames } from "./Photos";
 
 export function FreeWritePage() {
   const navigate = useNavigate();
@@ -17,14 +20,21 @@ export function FreeWritePage() {
   const starter = !id && prompt ? `${prompt}\n\n` : "";
   const [text, setText] = useState(starter);
   const [saved, setSaved] = useState(starter);
+  const [photos, setPhotos] = useState<JournalPhoto[]>([]);
+  const [savedPhotos, setSavedPhotos] = useState("");
   const [hydrated, setHydrated] = useState(!id);
   const [hint, setHint] = useState("");
   const [confirmLeave, setConfirmLeave] = useState(false);
+  const fileRef = useRef<HTMLInputElement>(null);
+  const photoKey = photos.map((photo) => photo.id).join(",");
 
   useEffect(() => {
     if (!id || hydrated || !existing || existing.type !== "freewrite") return;
+    const current = existing.payload.photos ?? [];
     setText(existing.payload.text);
     setSaved(existing.payload.text);
+    setPhotos(current);
+    setSavedPhotos(current.map((photo) => photo.id).join(","));
     setHydrated(true);
   }, [existing, hydrated, id]);
 
@@ -55,28 +65,54 @@ export function FreeWritePage() {
     });
   }
 
-  async function save() {
-    const trimmed = text.trim();
-    if (!trimmed) {
-      setHint("Si quieres guardarla, escribe unas palabras.");
+  async function addFiles(list: FileList | null) {
+    const chosen = list ? [...list] : [];
+    if (fileRef.current) fileRef.current.value = "";
+    if (!chosen.length) return;
+    const room = MAX_PHOTOS - photos.length;
+    if (room <= 0) {
+      setHint("Con seis fotos basta.");
       return;
     }
+    const incoming = chosen.slice(0, room);
+    const next: JournalPhoto[] = [];
+    let failed = false;
+    for (const file of incoming) {
+      try {
+        next.push(await photoFromFile(file));
+      } catch {
+        failed = true;
+      }
+    }
+    if (next.length) setPhotos((current) => [...current, ...next].slice(0, MAX_PHOTOS));
+    if (failed) setHint("Alguna foto no la he podido leer.");
+    else if (chosen.length > room) setHint("Con seis fotos basta.");
+    else setHint("");
+  }
+
+  async function save() {
+    const trimmed = text.trim();
+    if (!trimmed && photos.length === 0) {
+      setHint("Si quieres guardarla, escribe unas palabras o añade una foto.");
+      return;
+    }
+    const payload = {
+      text: trimmed,
+      tags: existing && existing.type === "freewrite" ? existing.payload.tags : undefined,
+      photos: photos.length > 0 ? photos : undefined,
+    };
     if (existing && existing.type === "freewrite") {
-      await saveEntry({
-        ...existing,
-        payload: { text: trimmed },
-        updatedAt: Date.now(),
-      });
+      await saveEntry({ ...existing, payload, updatedAt: Date.now() });
       navigate(`/diario/${existing.id}`, { replace: true });
       return;
     }
-    const entry = createEntry("freewrite", { text: trimmed });
+    const entry = createEntry("freewrite", payload);
     await saveEntry(entry);
     navigate(`/diario/${entry.id}`, { replace: true });
   }
 
   function back() {
-    if (text !== saved) {
+    if (text !== saved || photoKey !== savedPhotos) {
       setConfirmLeave(true);
       return;
     }
@@ -117,6 +153,28 @@ export function FreeWritePage() {
         }}
         aria-label="Escritura libre"
         placeholder="Lo que quieras dejar aquí."
+      />
+      <PhotoFrames
+        photos={photos}
+        layout="strip"
+        onRemove={(photoId) => {
+          setPhotos((current) => current.filter((photo) => photo.id !== photoId));
+          if (hint) setHint("");
+        }}
+      />
+      {photos.length < MAX_PHOTOS ? (
+        <Button variant="secondary" full onClick={() => fileRef.current?.click()}>
+          Añadir una foto
+        </Button>
+      ) : null}
+      <input
+        ref={fileRef}
+        type="file"
+        accept="image/*"
+        multiple
+        hidden
+        aria-label="Elegir fotos"
+        onChange={(event) => void addFiles(event.target.files)}
       />
       {hint ? (
         <p className={chrome.lead} role="status">
