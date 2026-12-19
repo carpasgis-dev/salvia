@@ -16,7 +16,7 @@ function cspPlugin(enabled: boolean): Plugin {
             content: [
               "default-src 'self'",
               "connect-src 'self'",
-              "img-src 'self' data:",
+              "img-src 'self' data: blob:",
               "style-src 'self' 'unsafe-inline'",
               "script-src 'self'",
               "font-src 'self'",
