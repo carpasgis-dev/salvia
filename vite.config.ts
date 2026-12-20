@@ -66,7 +66,7 @@ export default defineConfig(({ command }) => {
         ],
       },
       workbox: {
-        globPatterns: ["**/*.{js,css,html,svg,png,woff2}"],
+        globPatterns: ["**/*.{js,css,html,svg,png,woff2,m4a}"],
         navigateFallback: `${base}index.html`,
       },
     }),
