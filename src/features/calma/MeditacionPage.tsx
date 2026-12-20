@@ -62,7 +62,7 @@ export function MeditacionPage() {
         }}
       />
       <h1 className={chrome.title}>Una meditación corta</h1>
-      <p className={chrome.lead}>Tres prácticas de un minuto. La voz es del sistema, no de una grabación de estudio. Puedes parar cuando quieras.</p>
+      <p className={chrome.lead}>Dos prácticas con voz humana. Puedes parar cuando quieras.</p>
       {meditations.map((item) => (
         <Button
           key={item.id}
@@ -82,6 +82,15 @@ export function MeditacionPage() {
           {hint}
         </p>
       ) : null}
+      <p className={styles.later}>
+        Estas grabaciones son de UCLA Mindful, de Diana Winston y otras personas. Están enteras, sin cambios.{" "}
+        <a href="https://www.uclahealth.org/programs/uclamindful/free-guided-meditations/ucla-mindful-en-espanol">
+          UCLA Mindful en español
+        </a>
+        . Licencia{" "}
+        <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es">Creative Commons BY-NC-ND 4.0</a>
+        . UCLA no participa en Salvia.
+      </p>
       <audio
         ref={audioRef}
         preload="none"
