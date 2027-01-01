@@ -13,6 +13,7 @@ import { SobrePage } from "../features/ajustes/SobrePage";
 import { BreathePage } from "../features/breathe/BreathePage";
 import { AcompanamePage } from "../features/calma/AcompanamePage";
 import { CalmaPage } from "../features/calma/CalmaPage";
+import { VolverAMiPage } from "../features/calma/VolverAMiPage";
 import { MeditacionPage } from "../features/calma/MeditacionPage";
 import { CrecerPage, FlexPage, ImportaPage, SeguraPage } from "../features/crecer/CrecerPage";
 import { GoalsPage, HabitsPage, JarPage, RulesPage, ValuesPage, WorriesPage } from "../features/crecer/pages";
@@ -93,6 +94,7 @@ export function AppRoutes() {
             <Route path="/hoy/check-in" element={<CheckInPage />} />
             <Route path="/calma" element={<CalmaPage />} />
             <Route path="/calma/acompaname" element={<AcompanamePage />} />
+            <Route path="/calma/volver-a-mi" element={<VolverAMiPage />} />
             <Route path="/calma/meditacion" element={<MeditacionPage />} />
             <Route path="/respirar" element={<BreathePage />} />
             <Route path="/flujo/:flowId" element={<FlowPage />} />

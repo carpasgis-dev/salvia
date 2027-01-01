@@ -1,0 +1,70 @@
+.screen {
+  min-height: calc(100dvh - 56px);
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: 22px;
+  padding: 18px 0 28px;
+}
+
+.breathCircle {
+  width: 156px;
+  height: 156px;
+  align-self: center;
+  border-radius: 50%;
+  border: 1.5px solid var(--sage);
+  background: var(--sage-soft);
+  animation: settle 8s ease-in-out infinite;
+}
+
+.note {
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.reminder {
+  padding: 18px;
+  border-radius: var(--radius);
+  background: var(--sage-soft);
+  color: var(--sage-deep);
+  font-family: var(--font-display);
+  font-size: 21px;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.choice {
+  min-height: 52px;
+  padding: 13px 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+}
+
+.choice:focus-visible {
+  outline: 2px solid var(--sage-deep);
+  outline-offset: 3px;
+}
+
+@keyframes settle {
+  0%, 100% { transform: scale(.9); opacity: .8; }
+  50% { transform: scale(1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .breathCircle { animation: none; }
+}

@@ -9,8 +9,9 @@ export function CalmaPage() {
       <BackButton onClick={() => navigate("/hoy")} />
       <h1 className={chrome.title}>Necesito calma</h1>
       <p className={chrome.lead}>No tienes que elegir la herramienta perfecta.</p>
-      <ButtonLink to="/calma/acompaname" full>Acompáñame 2 minutos</ButtonLink>
-      <ButtonLink to="/flujo/activacion" variant="secondary" full>Me he activado con mi relación</ButtonLink>
+      <ButtonLink to="/calma/volver-a-mi" full>Volver a mí · una pausa breve</ButtonLink>
+      <ButtonLink to="/calma/acompaname" variant="secondary" full>Acompáñame 2 minutos</ButtonLink>
+      <ButtonLink to="/flujo/activacion" variant="ghost" full>Me he activado con mi relación</ButtonLink>
       <ButtonLink to="/flujo/exigencia" variant="secondary" full>Estoy siendo demasiado exigente</ButtonLink>
       <ButtonLink to="/calma/meditacion" variant="secondary" full>Una meditación corta</ButtonLink>
       <ButtonLink to="/respirar" variant="secondary" full>Respiración</ButtonLink>
