@@ -6,17 +6,6 @@ import styles from "./VolverAMi.module.css";
 
 type Stage = "welcome" | "settle" | "notice" | "pause" | "return" | "done";
 
-const stages: Stage[] = ["welcome", "settle", "notice", "pause", "return", "done"];
-
-const nextStep: Record<Stage, Stage> = {
-  welcome: "settle",
-  settle: "notice",
-  notice: "pause",
-  pause: "return",
-  return: "done",
-  done: "welcome",
-};
-
 const previousStep: Partial<Record<Stage, Stage>> = {
   settle: "welcome",
   notice: "settle",
